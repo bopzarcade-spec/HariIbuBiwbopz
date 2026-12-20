@@ -571,3 +571,148 @@ h1, h2, h3, .opening-title, .closing-title {
     }
     html { scroll-behavior: auto; }
 }
+/* Perbaikan surat khusus tampilan HP */
+@media (max-width: 600px) {
+    .envelope .letter {
+        max-height: 218px;
+        overflow: hidden;
+    }
+
+    .envelope.open {
+        height: auto;
+    }
+
+    /* Saat surat terbuka, bagian amplop disembunyikan */
+    .envelope.open .envelope-back,
+    .envelope.open .envelope-front,
+    .envelope.open .envelope-seal {
+        display: none;
+    }
+
+    /* Surat tampil utuh sebagai kartu */
+    .envelope.open .letter {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        transform: none;
+        z-index: 6;
+        margin: 0;
+        padding: 22px 20px;
+        transition: none;
+        box-shadow: var(--shadow);
+    }
+}
+/* =========================================
+   Tambahan dekorasi agar halaman tidak polos
+   ========================================= */
+
+/* Latar tiap bagian dibuat sedikit berbeda */
+.section {
+    background:
+        radial-gradient(circle at 10% 15%, rgba(249, 200, 212, .28), transparent 32%),
+        radial-gradient(circle at 90% 85%, rgba(230, 221, 245, .45), transparent 36%);
+}
+
+.section:nth-of-type(even) {
+    background:
+        radial-gradient(circle at 90% 15%, rgba(230, 221, 245, .5), transparent 34%),
+        radial-gradient(circle at 8% 85%, rgba(249, 200, 212, .3), transparent 34%);
+}
+
+/* Panel lembut pembungkus isi section */
+#ucapan .section-inner,
+#surat .section-inner,
+#galeri .section-inner,
+#terimakasih .section-inner {
+    position: relative;
+    z-index: 1;
+    padding: clamp(28px, 5vw, 52px) clamp(18px, 5vw, 46px);
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 32px;
+    background: rgba(255, 255, 255, .58);
+    box-shadow: 0 22px 60px rgba(107, 79, 158, .09);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Garis dekorasi kecil di bawah judul */
+#surat .section-title::after,
+#galeri .section-title::after,
+#terimakasih .section-title::after {
+    content: "";
+    display: block;
+    width: 76px;
+    height: 5px;
+    margin: 12px auto 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    opacity: .8;
+}
+
+/* Ornamen melayang di sisi section */
+#ucapan::before,
+#ucapan::after,
+#surat::before,
+#surat::after,
+#galeri::before,
+#galeri::after,
+#terimakasih::before,
+#terimakasih::after {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--purple);
+    opacity: .16;
+    animation: ornamentFloat 7s ease-in-out infinite;
+}
+
+#ucapan::before       { content: "❀"; top: 10%; left: 5%; }
+#ucapan::after        { content: "♡"; right: 6%; bottom: 12%; animation-delay: -3s; }
+#surat::before        { content: "✦"; top: 15%; right: 7%; }
+#surat::after         { content: "❀"; left: 5%; bottom: 10%; animation-delay: -2s; }
+#galeri::before       { content: "♡"; top: 12%; left: 6%; }
+#galeri::after        { content: "✦"; right: 5%; bottom: 10%; animation-delay: -4s; }
+#terimakasih::before  { content: "❀"; top: 12%; left: 5%; }
+#terimakasih::after   { content: "♡"; right: 6%; bottom: 12%; animation-delay: -2.5s; }
+
+@keyframes ornamentFloat {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50%      { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* Progress bar saat halaman di-scroll */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    width: 100%;
+    height: 4px;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left top;
+    background: linear-gradient(90deg, #f3a9bd, var(--purple));
+    box-shadow: 0 0 12px rgba(142, 111, 184, .45);
+}
+
+@media (max-width: 600px) {
+    .section-title::after {
+        margin-top: 10px;
+    }
+
+    #ucapan::before,
+    #ucapan::after,
+    #surat::before,
+    #surat::after,
+    #galeri::before,
+    #galeri::after,
+    #terimakasih::before,
+    #terimakasih::after {
+        opacity: .11;
+    }
+}
